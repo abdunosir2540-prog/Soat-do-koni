@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoatMax — Editorial Watch & Tech Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Glassmorphism Light Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Glass Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-mark">S</span>
+        <div class="logo-wordmark">
+          <span class="logo-name">Soat<em>Max</em></span>
+          <span class="logo-sub">ATELIER &bull; TASHKENT</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="cartBtn" class="btn btn-glass">
+          <span>Savat</span>
+          <span id="cartCount" class="pill-count">0</span>
+        </button>
+        <button id="adminBtn" class="btn btn-champagne">
+          Admin Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">№ 03 NASHR &mdash; 2026 KOLLEKSIYA</span>
+        <h1>Vaqt, <em>nafosat</em> va kundalik texnologiya.</h1>
+        <p>
+          Klassik mexanika ruhidagi soatlar hamda zamonaviy gadjetlar uchun tanlangan
+          zaryadchik, AirPods, AUX va premium telefon chexollari to‘plami.
+        </p>
+        <div class="hero-actions">
+          <a href="#soatlar-section" class="btn btn-champagne">Soatlarni ko‘rish</a>
+          <a href="#aksessuarlar-section" class="btn btn-glass">Aksessuarlar bo‘limi</a>
+        </div>
+      </div>
+
+      <div class="hero-editorial-card glass-card">
+        <div class="editorial-card-top">
+          <span>KURATOR TANLOVI</span>
+          <span>2026</span>
+        </div>
+        <div class="editorial-quote">
+          “Har bir detal — vaqtni o‘lchaydigan soatdan tortib telefoningiz chexoligacha — o‘z uslubingizning davomidir.”
+        </div>
+        <div class="editorial-meta">
+          <div>
+            <strong>12 oy</strong>
+            <span>Rasmiy kafolat</span>
+          </div>
+          <div>
+            <strong>Tezkor</strong>
+            <span>Telegram buyurtma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glass Filter & Search Bar -->
+  <section class="controls container">
+    <div class="controls-bar glass-card">
+      <div id="typeTabs" class="type-tabs">
+        <button class="type-tab active" data-type="all">Barchasi</button>
+        <button class="type-tab" data-type="soat">01 &mdash; Soatlar</button>
+        <button class="type-tab" data-type="aksessuar">02 &mdash; Aksessuarlar</button>
+      </div>
+
+      <div class="controls-inputs">
+        <input type="text" id="searchInput" placeholder="Mahsulot nomini izlash..." />
+        <select id="categoryFilter">
+          <option value="all">Barcha toifalar</option>
+          <option value="Klassik">Klassik soatlar</option>
+          <option value="Sport">Sport soatlar</option>
+          <option value="Smart">Smart soatlar</option>
+          <option value="Ayollar">Ayollar soatlari</option>
+          <option value="Zaryadchik">Zaryadchiklar</option>
+          <option value="AirPods">AirPods</option>
+          <option value="AUX">AUX kabellar</option>
+          <option value="Chexollar">Telefon chexollari</option>
+          <option value="Tasmalar">Soat tasmalari</option>
+          <option value="Qutichalar">Soat qutichalari</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Sections -->
+  <main class="container">
+    <div id="catalogContainer"></div>
+    <p id="emptyState" class="empty-state glass-card hidden">
+      Tanlangan mezonlar bo‘yicha mahsulot topilmadi.
+    </p>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Soat<em>Max</em> &mdash; Editorial Watch &amp; Tech Atelier</span>
+      <span>&copy; 2026 Barcha huquqlar himoyalangan</span>
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content glass-modal">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">BUYURTMA RASMIYLASHTIRISH</span>
+          <h2>Sizning savatingiz</h2>
+        </div>
+        <button id="closeCartBtn" class="close-btn" aria-label="Yopish">&times;</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <span>Umumiy qiymat</span>
+        <strong id="cartTotal">0 so'm</strong>
+      </div>
+
+      <form id="checkoutForm" class="form">
+        <h3>Yetkazib berish ma'lumotlari</h3>
+        <input type="text" id="customerName" placeholder="Ismingiz *" required />
+        <input type="tel" id="customerPhone" placeholder="Telefon raqamingiz (+998901234567) *" required />
+        <input type="text" id="customerAddress" placeholder="Manzil *" required />
+        <textarea id="customerNote" rows="2" placeholder="Qo‘shimcha izoh (ixtiyoriy)"></textarea>
+        <button type="submit" id="submitOrderBtn" class="btn btn-champagne btn-full">
+          Buyurtmani Telegramga yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content glass-modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">BOSHQARUV</span>
+          <h2>Admin kirish</h2>
+        </div>
+        <button id="closeLoginBtn" class="close-btn" aria-label="Yopish">&times;</button>
+      </div>
+      <form id="loginForm" class="form">
+        <p class="hint">Standart parol: <code>admin123</code></p>
+        <input type="password" id="adminPassword" placeholder="Parolni kiriting" required />
+        <button type="submit" class="btn btn-champagne btn-full">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminPanel" class="modal hidden">
+    <div class="modal-content glass-modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">SOATMAX ATELIER</span>
+          <h2>Admin boshqaruv paneli</h2>
+        </div>
+        <button id="closeAdminBtn" class="close-btn" aria-label="Yopish">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="tab-products">Mahsulotlar &amp; Narxlar</button>
+        <button class="admin-tab-btn" data-tab="tab-telegram">Telegram Sozlamalari</button>
+        <button class="admin-tab-btn" data-tab="tab-orders">Buyurtmalar</button>
+      </div>
+
+      <!-- Tab 1: Products -->
+      <div id="tab-products" class="admin-tab-content active">
+        <form id="addProductForm" class="form glass-subcard">
+          <h3>Yangi mahsulot qo‘shish</h3>
+          <div class="form-grid">
+            <select id="prodType" required>
+              <option value="soat">Bo‘lim: Soat</option>
+              <option value="aksessuar">Bo‘lim: Aksessuar</option>
+            </select>
+            <select id="prodCategory" required>
+              <option value="Klassik">Toifa: Klassik</option>
+              <option value="Sport">Toifa: Sport</option>
+              <option value="Smart">Toifa: Smart</option>
+              <option value="Ayollar">Toifa: Ayollar</option>
+              <option value="Zaryadchik">Toifa: Zaryadchik</option>
+              <option value="AirPods">Toifa: AirPods</option>
+              <option value="AUX">Toifa: AUX</option>
+              <option value="Chexollar">Toifa: Chexollar</option>
+              <option value="Tasmalar">Toifa: Tasmalar</option>
+              <option value="Qutichalar">Toifa: Qutichalar</option>
+            </select>
+            <input type="text" id="prodName" placeholder="Mahsulot nomi *" required />
+            <input type="number" id="prodPrice" placeholder="Narxi (so‘mda) *" min="1000" required />
+          </div>
+
+          <input type="url" id="prodImageUrl" placeholder="Rasm havolasi (URL) — ixtiyoriy" />
+
+          <div class="file-upload-row">
+            <label for="prodImageFile" class="file-label">Qurilmadan rasm yuklash:</label>
+            <input type="file" id="prodImageFile" accept="image/*" />
+          </div>
+          <img id="imagePreview" class="image-preview hidden" alt="Oldindan ko‘rish" />
+
+          <textarea id="prodDesc" rows="2" placeholder="Qisqacha editorial tavsif"></textarea>
+          <button type="submit" class="btn btn-champagne">Do‘konga qo‘shish</button>
+        </form>
+
+        <div class="glass-subcard">
+          <h3>Mavjud mahsulotlar va narxlarni boshqarish</h3>
+          <div id="adminProductsList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Telegram -->
+      <div id="tab-telegram" class="admin-tab-content">
+        <form id="telegramForm" class="form glass-subcard">
+          <h3>Telegram Bot integratsiyasi</h3>
+          <p class="hint">
+            Buyurtmalar Telegramga kelishi uchun <b>@BotFather</b> dan Bot Token va <b>@userinfobot</b> dan Chat ID kiriting.
+          </p>
+          <label>Bot Token</label>
+          <input type="text" id="tgBotToken" placeholder="123456789:ABCdefGHIjklMNOpqrs" required />
+
+          <label>Chat ID</label>
+          <input type="text" id="tgChatId" placeholder="987654321" required />
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-champagne">Saqlash</button>
+            <button type="button" id="testTgBtn" class="btn btn-glass">Test xabar yuborish</button>
+          </div>
+          <p id="tgStatus" class="status-text"></p>
+        </form>
+      </div>
+
+      <!-- Tab 3: Orders -->
+      <div id="tab-orders" class="admin-tab-content">
+        <div class="glass-subcard">
+          <h3>Buyurtmalar tarixi</h3>
+          <div id="adminOrdersList" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
